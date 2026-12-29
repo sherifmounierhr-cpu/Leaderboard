@@ -330,6 +330,15 @@
   width: 100%;
   position: absolute;
 }
+/* وميض ذهبي للصف اللي طلع مركز — بيتشال من JS بعد FLASH_MS (useRankFlash) */
+.rank-up-flash {
+  animation: rank-up-flash 2.6s ease-out;
+}
+@keyframes rank-up-flash {
+  0%   { background-color: color-mix(in srgb, var(--color-gold) 38%, transparent); box-shadow: 0 0 0 2px color-mix(in srgb, var(--color-gold) 70%, transparent); }
+  60%  { background-color: color-mix(in srgb, var(--color-gold) 16%, transparent); box-shadow: 0 0 0 2px color-mix(in srgb, var(--color-gold) 30%, transparent); }
+  100% { background-color: transparent; box-shadow: 0 0 0 2px transparent; }
+}
 
 /* انتقال تبديل الشاشة */
 .ticker-enter-active,
@@ -390,6 +399,9 @@
   .rank-enter-active,
   .rank-leave-active {
     transition: none !important;
+  }
+  .rank-up-flash {
+    animation: none !important;
   }
   .view-enter-active,
   .view-leave-active,

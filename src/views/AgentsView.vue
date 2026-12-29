@@ -12,6 +12,7 @@ import LeaderCard from '@/features/board/LeaderCard.vue'
 import BoardSkeleton from '@/features/board/BoardSkeleton.vue'
 import LatestDeals from '@/features/board/LatestDeals.vue'
 import { useBoardMedia } from '@/composables/useBoardMedia'
+import { useRankFlash } from '@/composables/useRankFlash'
 
 /** إخفاء مبالغ الأفراد (إعداد من الإدارة). */
 const { settings: boardSettings } = useBoardMedia()
@@ -33,6 +34,9 @@ const query = ref('')
 const ranked = computed(() =>
   agents.value.map((agent, index) => ({ agent, rank: Number(agent.deals) > 0 ? index + 1 : 0 })),
 )
+
+/** القايمة الكاملة (مش المفلترة) عشان البحث ما يطلّعش وميض كدب. */
+const flashing = useRankFlash(computed(() => agents.value.map((a) => String(a.id))))
 
 const filtered = computed(() => {
   const q = query.value.trim().toLowerCase()
@@ -144,7 +148,7 @@ const listClass = computed(() => (hideSales.value ? 'grid content-start auto-row
         :key="agent.id"
         role="listitem"
         class="rise rounded-2xl border bg-card p-4 sm:p-5 shadow-[var(--shadow-card)]"
-        :class="rank === 1 ? 'border-accent/60 bg-accent/[0.07] ring-1 ring-accent/30' : 'border-card-border'"
+        :class="[flashing.has(String(agent.id)) ? 'rank-up-flash' : '', rank === 1 ? 'border-accent/60 bg-accent/[0.07] ring-1 ring-accent/30' : 'border-card-border']"
         :style="{ '--i': Math.min(rank, 8) }"
       >
         <div class="flex items-center gap-3">
@@ -233,6 +237,7 @@ const listClass = computed(() => (hideSales.value ? 'grid content-start auto-row
           role="row"
           class="grid items-center min-h-[clamp(3.75rem,7.5vh,5.5rem)] 2xl:min-h-[clamp(4rem,8.5vh,6.5rem)] py-2"
           :class="[
+            flashing.has(String(agent.id)) ? 'rank-up-flash' : '',
             gridClass,
             hideSales ? '' : 'flex-1 border-b border-divider last:border-b-0',
             rank === 1
